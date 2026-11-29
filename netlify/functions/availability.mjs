@@ -5,7 +5,7 @@ export default async () => {
  const r=await fetch(`https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics`,{signal:AbortSignal.timeout(8000)});
  if(!r.ok) throw Error('Calendar unavailable');
  const root=new ICAL.Component(ICAL.parse(await r.text()));
- const dates={}; const start='2027-02-01', end='2027-05-08';
+ const dates={}; const start='2027-02-01', end='2027-05-09';
  const key=t=>t.toString().slice(0,10);
  const components=root.getAllSubcomponents('vevent');
  const events=components.map(c=>new ICAL.Event(c));
